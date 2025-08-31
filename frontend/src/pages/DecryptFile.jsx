@@ -181,7 +181,6 @@ export default function DecryptFile() {
     }
   };
 
-  // --- UI ---
   return (
     <div className="max-w-lg mx-auto py-10">
       <h2 className="text-2xl font-bold text-blue-400 mb-6 text-center">Decrypt File</h2>

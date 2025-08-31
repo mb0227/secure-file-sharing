@@ -92,7 +92,6 @@ export function getAllKeys() {
       try {
         result[fileId] = JSON.parse(localStorage.getItem(key));
       } catch {
-        // Ignore invalid entries
       }
     }
   }

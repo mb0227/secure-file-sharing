@@ -127,19 +127,17 @@ export default function AdminManageGroups() {
   const [showConfirm, setShowConfirm] = useState(false);
   const [pendingDelete, setPendingDelete] = useState(null);
 
-  // Search & Sort
   const [search, setSearch] = useState("");
   const [sortField, setSortField] = useState("name");
   const [sortDir, setSortDir] = useState("asc");
 
-  /* Normalization helpers */
   const normalizeGroup = (g) => {
     if (!g) return g;
     const ownerId = typeof g.owner === "object" ? g.owner?._id : g.owner || g.ownerId;
     const memberIds = (g.members || []).map(m => (typeof m === "object" ? m._id : m)).filter(Boolean);
     return {
       ...g,
-      owner: ownerId,       // maintain same key for existing code
+      owner: ownerId,
       ownerId,
       members: memberIds
     };

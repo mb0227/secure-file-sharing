@@ -102,10 +102,9 @@ export default function AdminManageUsers() {
   const [showConfirm, setShowConfirm] = useState(false);
   const [pendingRoleChange, setPendingRoleChange] = useState(null);
 
-  // Search + sort state
   const [search, setSearch] = useState("");
   const [sortField, setSortField] = useState("");
-  const [sortDir, setSortDir] = useState("asc"); // asc | desc
+  const [sortDir, setSortDir] = useState("asc");
   const [roleFilter, setRoleFilter] = useState("");
 
   useEffect(() => {
@@ -140,12 +139,10 @@ export default function AdminManageUsers() {
   const sortedFilteredUsers = useMemo(() => {
     let data = [...users];
 
-    // Role filter
     if (roleFilter) {
       data = data.filter(u => u.role === roleFilter);
     }
 
-    // Search across username, email, role, groups
     if (search.trim()) {
       const q = search.toLowerCase();
       data = data.filter(u => {

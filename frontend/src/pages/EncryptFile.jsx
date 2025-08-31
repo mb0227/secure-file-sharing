@@ -64,7 +64,7 @@ function EncryptFile() {
     const { key, iv } = await generateKeyAndIV();
 
     const encrypted = await encryptData(buffer, key, iv);
-    setEncryptedData(encrypted); // store for download
+    setEncryptedData(encrypted); 
 
     const exportedKey = await exportKey(key);
     const ivB64 = arrayBufferToBase64(iv);

@@ -57,7 +57,6 @@ export default function AdminManageFiles() {
   const [showConfirm, setShowConfirm] = useState(false);
   const [pendingDelete, setPendingDelete] = useState(null);
 
-  // Search + sort
   const [search, setSearch] = useState("");
   const [sortField, setSortField] = useState("");
   const [sortDir, setSortDir] = useState("asc");

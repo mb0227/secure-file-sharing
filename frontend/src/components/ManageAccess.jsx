@@ -7,20 +7,17 @@ function ManageAccess({ file, onClose, onAccessUpdated }) {
 
   const [status, setStatus] = useState("");
 
-  // Search & selection state (users)
   const [userSearch, setUserSearch] = useState("");
   const [users, setUsers] = useState([]);
   const [selectedUserIds, setSelectedUserIds] = useState([]);
   const [sharedUserInfos, setSharedUserInfos] = useState([]);
 
-  // Search & selection state (groups)
   const [shareMode, setShareMode] = useState("user");
   const [groupSearch, setGroupSearch] = useState("");
   const [groups, setGroups] = useState([]);
   const [selectedGroupIds, setSelectedGroupIds] = useState([]);
   const [sharedGroupInfos, setSharedGroupInfos] = useState([]);
 
-  // Helper: fetch user info by unique IDs
   const fetchUsersByIds = useCallback(async (ids = []) => {
     const uniqueIds = [...new Set(ids.filter(Boolean))];
     if (uniqueIds.length === 0) return [];
@@ -32,7 +29,6 @@ function ManageAccess({ file, onClose, onAccessUpdated }) {
       .map(r => r.value.data);
   }, []);
 
-  // Helper: fetch group info by unique IDs
   const fetchGroupsByIds = useCallback(async (ids = []) => {
     const uniqueIds = [...new Set(ids.filter(Boolean))];
     if (uniqueIds.length === 0) return [];
@@ -44,7 +40,6 @@ function ManageAccess({ file, onClose, onAccessUpdated }) {
       .map(r => r.value.data);
   }, []);
 
-  // Initial load of already shared users/groups
   useEffect(() => {
     (async () => {
       try {
@@ -55,12 +50,10 @@ function ManageAccess({ file, onClose, onAccessUpdated }) {
         setSharedUserInfos(userInfos);
         setSharedGroupInfos(groupInfos);
       } catch {
-        // ignore
       }
     })();
   }, [file.recipients, file.recipientGroups, fetchUsersByIds, fetchGroupsByIds]);
 
-  // USER search
   const handleUserSearch = async (e) => {
     e.preventDefault();
     if (userSearch.trim().length < 2) {
@@ -71,7 +64,6 @@ function ManageAccess({ file, onClose, onAccessUpdated }) {
     setStatus("Searching users...");
     try {
       const res = await api.get(`/users/search/${encodeURIComponent(userSearch.trim())}`);
-      // Filter out owner & already shared recipients
       const already = new Set((file.recipients || []).map(String));
       const filtered = res.data.filter(u => u._id !== file.ownerId && !already.has(u._id));
       setUsers(filtered);
@@ -82,7 +74,6 @@ function ManageAccess({ file, onClose, onAccessUpdated }) {
     }
   };
 
-  // GROUP search
   const handleGroupSearch = async (e) => {
     e.preventDefault();
     if (groupSearch.trim().length < 2) {
@@ -103,15 +94,12 @@ function ManageAccess({ file, onClose, onAccessUpdated }) {
     }
   };
 
-  // SHARE to users
   const handleShareUsers = async () => {
     if (selectedUserIds.length === 0) return;
     setStatus("Sharing file with selected users...");
     try {
       const response = await api.post(`/files/${file._id}/share`, { userIds: selectedUserIds });
       const updatedFile = response.data || file;
-      // If endpoint does not return file, uncomment:
-      // const updatedFile = (await api.get(`/files/${file._id}`)).data;
 
       const userInfos = await fetchUsersByIds(updatedFile.recipients || []);
       setSharedUserInfos(userInfos);
@@ -125,14 +113,12 @@ function ManageAccess({ file, onClose, onAccessUpdated }) {
     }
   };
 
-  // SHARE to groups
   const handleShareGroups = async () => {
     if (selectedGroupIds.length === 0) return;
     setStatus("Sharing file with selected groups...");
     try {
       const response = await api.post(`/files/${file._id}/share`, { groupIds: selectedGroupIds });
       const updatedFile = response.data || file;
-      // const updatedFile = (await api.get(`/files/${file._id}`)).data;
 
       const groupInfos = await fetchGroupsByIds(updatedFile.recipientGroups || []);
       setSharedGroupInfos(groupInfos);
@@ -193,7 +179,6 @@ function ManageAccess({ file, onClose, onAccessUpdated }) {
     }
   };
 
-  // UI
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
       <div className="bg-gray-900 rounded-lg shadow-xl w-full max-w-lg p-6 relative overflow-y-auto max-h-[90vh] custom-scrollbar">

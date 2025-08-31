@@ -20,12 +20,11 @@ export default function AdminManageLogs() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Filters / search / sort
   const [filterAction, setFilterAction] = useState("");
   const [filterActor, setFilterActor] = useState("");
   const [filterTargetType, setFilterTargetType] = useState("");
   const [search, setSearch] = useState("");
-  const [sortField, setSortField] = useState("timestamp"); // timestamp | actor | action | targetType | targetId
+  const [sortField, setSortField] = useState("timestamp"); 
   const [sortDir, setSortDir] = useState("desc");
 
   useEffect(() => {
@@ -70,12 +69,10 @@ export default function AdminManageLogs() {
   const filteredSortedLogs = useMemo(() => {
     let data = [...logsEnriched];
 
-    // Filters
     if (filterAction) data = data.filter(l => l.action === filterAction);
     if (filterActor) data = data.filter(l => l._actorName === filterActor);
     if (filterTargetType) data = data.filter(l => l.targetType === filterTargetType);
 
-    // Search across actor/action/targetType/targetId
     if (search.trim()) {
       const q = search.toLowerCase();
       data = data.filter(l =>
@@ -86,7 +83,6 @@ export default function AdminManageLogs() {
       );
     }
 
-    // Sort
     data.sort((a, b) => {
       const av = getSortValue(a, sortField);
       const bv = getSortValue(b, sortField);

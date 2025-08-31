@@ -27,7 +27,6 @@ export default function SettingsPage() {
 
   if (loading) return <div className="p-8">Loading...</div>;
 
-  // Files stats
   const ownedCount = files.filter(f => f.ownerId === user._id).length;
   const accessibleCount = files.filter(f =>
     f.ownerId === user._id ||
